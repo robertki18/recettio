@@ -13,24 +13,26 @@ Le service worker et le manifeste nécessitent une origine HTTPS (ou localhost).
 ## Fonctionnalités
 - Aliments définis librement par leur nom, sans macros ni nutrition.
 - Recettes avec ingrédients, quantités, unités, instructions et rendement en portions.
-- Configuration de la période, des personnes, des types de repas et des besoins par date/personne/type.
-- Planification d'une recette ou d'un reste pour un nombre de repas individuels.
-- Stock de restes avec quantité, date de préparation et date limite. Les portions affectées à des repas sont déduites du disponible. Supprimer un repas restitue automatiquement la disponibilité, car le stock de base n'est pas détruit.
-- Liste de courses générée depuis les recettes planifiées ; les repas provenant de restes ne génèrent pas d'ingrédients à acheter.
+- Configuration de la période, des personnes, des types de repas et des besoins par date/personne/type (portions décimales possibles : 0,25, 0,5…).
+- Jauge globale de la période : objectif = somme des portions de chaque personne, pour chaque jour et type de repas de la période. Elle s'affiche sur l'Accueil et dans le Planning.
+- Ajouter une recette au planning compte toutes ses portions dans la jauge (un plat de 4 portions ajoute 4). Supprimer le repas les retire.
+- Les repas hors période sont signalés et ne comptent pas dans la jauge. Un dépassement de l'objectif s'affiche en surplus.
+- Stock de restes avec quantité, date de préparation et date limite. Le nombre de portions utilisées est saisi manuellement et déduit du disponible.
+- Liste de courses générée depuis les recettes planifiées (recette entière à chaque ajout) ; les repas provenant de restes ne génèrent pas d'ingrédients à acheter.
 - Export/import JSON.
 
 ## Limites connues
 - Données enregistrées dans localStorage : elles restent sur ce navigateur/appareil. Il n'y a pas de synchronisation entre deux iPhone, pas de compte et pas de code commun.
 - Le planning est une liste triée par date, pas encore un calendrier visuel avancé.
 - La liste de courses agrège les mêmes aliments uniquement si leur unité est identique. Aucune conversion g/ml/pièce n'est effectuée.
-- Les besoins sont éditables par date, personne et type. Le total de couverture est un indicateur global ; l'application ne bloque pas automatiquement les repas au-delà des besoins.
-- Les portions de reste sont saisies manuellement. La création d'un reste à partir d'une recette cuisinée n'est pas automatisée.
+- La jauge est un indicateur : l'application ne bloque pas les ajouts au-delà de l'objectif.
+- Les repas déjà planifiés gardent leur nombre de portions d'origine si la recette est modifiée ensuite.
+- La création d'un reste à partir d'une recette cuisinée n'est pas automatisée.
 - Aucune donnée nutritionnelle n'est stockée ou calculée.
-- La publication et la configuration du domaine/hébergement restent à effectuer.
 
 ## Fichiers
 - `index.html` : interface
 - `style.css` : styles
-- `app.js` : logique et stockage local
+- `app.js` : logique, jauge et stockage local
 - `manifest.json` : configuration PWA
 - `sw.js` : cache hors ligne de base
