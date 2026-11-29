@@ -1,9 +1,1 @@
-{
-  "name": "Recettio V2",
-  "short_name": "Recettio",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#f5f6f2",
-  "theme_color": "#263b32",
-  "lang": "fr"
-}
+{"name":"Recettio V3","short_name":"Recettio","start_url":"./index.html","display":"standalone","background_color":"#f5f4ee","theme_color":"#263b32","lang":"fr","icons":[]}

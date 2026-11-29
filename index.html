@@ -1,40 +1,13 @@
 <!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#263b32"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
-<title>Recettio V2</title>
-</head>
-<body>
-<header><div><div class="eyebrow">VOTRE CUISINE PARTAGÉE</div><h1>Recettio <span>V2</span></h1></div><button id="exportBtn" class="ghost">Exporter</button></header>
-<nav id="tabs">
-<button class="tab active" data-tab="planning">Planning</button><button class="tab" data-tab="recipes">Recettes</button><button class="tab" data-tab="foods">Aliments</button><button class="tab" data-tab="shopping">Courses</button>
-</nav>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#263b32"><meta name="description" content="Gestion des recettes, repas, restes et courses"><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><title>Recettio V3</title></head>
+<body><header><div><h1>Recettio <span>V3</span></h1><p>Recettes · planning · restes · courses</p></div><button id="exportBtn" class="secondary">Exporter</button></header>
+<nav id="tabs"><button data-tab="dashboard" class="active">Accueil</button><button data-tab="planning">Planning</button><button data-tab="recipes">Recettes</button><button data-tab="pantry">Aliments</button><button data-tab="leftovers">Restes</button><button data-tab="shopping">Courses</button><button data-tab="settings">Réglages</button></nav>
 <main>
-<section id="planning" class="page active">
-<div class="section-head"><div><p class="eyebrow">ORGANISATION</p><h2>Planning</h2></div><button class="primary" id="newPlan">Configurer</button></div>
-<div class="panel"><div class="metrics"><div><small>Repas à couvrir</small><strong id="needTotal">0</strong></div><div><small>Repas couverts</small><strong id="coveredTotal">0</strong></div><div><small>Restants</small><strong id="remainingTotal">0</strong></div></div><div class="progress"><div id="coverageBar"></div></div><p class="muted" id="coverageText">Configurez les besoins individuels.</p></div>
-<div class="panel"><h3>Besoins par personne</h3><div id="peopleNeeds"></div></div>
-<div class="section-head"><div><h3>Repas planifiés</h3><p class="muted">Une entrée correspond à un repas individuel.</p></div><button class="primary" id="addMeal">+ Ajouter</button></div>
-<div id="mealList" class="stack"></div>
-</section>
-<section id="recipes" class="page">
-<div class="section-head"><div><p class="eyebrow">BIBLIOTHÈQUE</p><h2>Recettes</h2></div><button class="primary" id="addRecipe">+ Recette</button></div>
-<div id="recipeList" class="stack"></div>
-</section>
-<section id="foods" class="page">
-<div class="section-head"><div><p class="eyebrow">RÉFÉRENTIEL</p><h2>Aliments</h2></div><button class="primary" id="addFood">+ Aliment</button></div>
-<p class="muted">Valeurs nutritionnelles pour 100 g ou 100 ml. Les aliments de démonstration sont modifiables. La base CIQUAL devra être importée séparément pour disposer du catalogue ANSES complet.</p>
-<div id="foodList" class="stack"></div>
-</section>
-<section id="shopping" class="page">
-<div class="section-head"><div><p class="eyebrow">À ACHETER</p><h2>Courses</h2></div><button class="ghost" id="clearBought">Effacer les achetés</button></div>
-<div id="shoppingList" class="stack"></div>
-</section>
-</main>
-<dialog id="dialog"><form method="dialog" id="dialogForm"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="iconbtn" value="cancel" aria-label="Fermer">×</button></div><div id="dialogBody"></div><div class="actions"><button class="ghost" value="cancel">Annuler</button><button class="primary" id="saveDialog" value="default">Enregistrer</button></div></form></dialog>
-<div id="toast" role="status"></div>
-<script src="app.js"></script>
-</body></html>
+<section id="dashboard" class="panel active"><h2>Vue d’ensemble</h2><div id="summary" class="stats"></div><div class="card"><h3>Prochains repas</h3><div id="upcoming"></div></div><div class="card"><h3>Restes à consommer</h3><div id="expiring"></div></div></section>
+<section id="planning" class="panel"><h2>Planning</h2><div class="card"><h3>Configuration des besoins</h3><div class="grid"><label>Début<input type="date" id="startDate"></label><label>Fin<input type="date" id="endDate"></label></div><div class="grid"><label>Personnes (séparées par des virgules)<input id="peopleInput" placeholder="Personne 1, Personne 2"></label><label>Types de repas<input id="mealTypesInput" placeholder="Petit-déjeuner, Déjeuner, Dîner"></label></div><button id="saveConfig">Enregistrer la configuration</button><p class="hint">Définissez les besoins pour chaque personne, date et type de repas. Une valeur de 0 signifie aucun repas prévu.</p><div id="needsEditor"></div></div><div class="card"><h3>Ajouter un repas au planning</h3><form id="mealForm"><div class="grid"><label>Date<input type="date" id="mealDate" required></label><label>Personne<select id="mealPerson"></select></label><label>Type<select id="mealType"></select></label><label>Plat<select id="mealDish"></select></label><label>Repas individuels couverts<input type="number" id="mealCount" min="1" value="1" required></label></div><button>Ajouter au planning</button></form></div><div class="card"><h3>Repas planifiés</h3><div id="mealList"></div></div></section>
+<section id="recipes" class="panel"><h2>Recettes</h2><div class="card"><h3>Créer / modifier une recette</h3><form id="recipeForm"><input type="hidden" id="recipeId"><label>Nom<input id="recipeName" required></label><div class="grid"><label>Portions produites<input type="number" id="recipeYield" min="1" value="2" required></label><label>Ingrédient<select id="ingredientSelect"></select></label><label>Quantité<input type="number" id="ingredientQty" min="0" step="any"></label><label>Unité<input id="ingredientUnit" placeholder="g, ml, pièce..."></label></div><button type="button" id="addIngredient" class="secondary">Ajouter l’ingrédient à la recette</button><div id="draftIngredients"></div><label>Préparation<textarea id="recipeInstructions" rows="3"></textarea></label><button>Enregistrer la recette</button></form></div><div id="recipeList"></div></section>
+<section id="pantry" class="panel"><h2>Aliments</h2><div class="card"><form id="foodForm"><input type="hidden" id="foodId"><label>Nom de l’aliment<input id="foodName" placeholder="Ex. : pommes de terre" required></label><button>Enregistrer l’aliment</button></form></div><div id="foodList"></div></section>
+<section id="leftovers" class="panel"><h2>Restes</h2><div class="card"><h3>Ajouter des restes</h3><form id="leftoverForm"><input type="hidden" id="leftoverId"><div class="grid"><label>Nom du plat<input id="leftoverName" required placeholder="Ex. : hachis parmentier"></label><label>Portions disponibles<input type="number" id="leftoverQty" min="1" required></label><label>Date de préparation<input type="date" id="leftoverMade"></label><label>À consommer avant le<input type="date" id="leftoverExpiry"></label></div><button>Enregistrer</button></form><p class="hint">Les restes sont suivis séparément des recettes. Lorsqu’un reste est planifié, les portions disponibles diminuent automatiquement.</p></div><div id="leftoverList"></div></section>
+<section id="shopping" class="panel"><h2>Liste de courses</h2><div class="card"><p>La liste est calculée à partir des repas planifiés utilisant des recettes. Les repas provenant des restes ne génèrent pas de nouvel achat d’ingrédients.</p><button id="generateShopping">Générer / actualiser la liste</button><button id="copyShopping" class="secondary">Copier la liste</button><div id="shoppingList"></div></div></section>
+<section id="settings" class="panel"><h2>Réglages et sauvegarde</h2><div class="card"><h3>Données</h3><p>Les données sont enregistrées sur cet appareil dans le navigateur.</p><button id="exportBtn2">Exporter une sauvegarde JSON</button><label class="fileLabel">Importer une sauvegarde JSON<input type="file" id="importFile" accept="application/json"></label><button id="resetBtn" class="danger">Réinitialiser toutes les données</button></div><div class="card"><h3>Limites de cette version</h3><ul><li>Pas de synchronisation entre plusieurs téléphones.</li><li>Pas de compte utilisateur ni de partage par code.</li><li>Les unités ne sont pas converties automatiquement (g et ml restent distincts).</li><li>Les données restent dans le stockage local du navigateur jusqu’à export.</li></ul></div></section>
+</main><footer>Recettio V3 · Données stockées localement</footer><div id="toast" role="status"></div><script src="app.js"></script></body></html>
